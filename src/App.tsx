@@ -1,7 +1,7 @@
 import './App.css'
 import {Button, DatePicker, Flex, Select} from "antd";
 import {Epg, Layout} from "@nessprim/planby-pro";
-import {DateRangeType, MyChannelType, MyProgramType, PlanbyZoomLevel} from "./types/schedule.types";
+import {DateRangeType, MyChannelType, MyProgramType, PlanbyZoomLevel, TimezoneOption} from "./types/schedule.types";
 import dayjs from "dayjs";
 import {useState} from "react";
 import {ReloadOutlined} from "@ant-design/icons";
@@ -21,9 +21,10 @@ function GetDateRange(range: number, unit: dayjs.ManipulateType, offset: number 
 }
 
 function App() {
-    const defaultDateRange = GetDateRange(6, 'day', 3);
+    const defaultDateRange = GetDateRange(25, 'day');
     const [dateRange, setDateRange] = useState<DateRangeType>(defaultDateRange);
     const [zoomLevel, setZoomLevel] = useState<PlanbyZoomLevel>(0);
+    const [timezone, setTimezone] = useState<TimezoneOption>('Etc/UTC');
     const planby = usePlanby({
         request: async (_startDate, _endDate, setChannels, setPrograms) => {
             // Use mock data
@@ -58,7 +59,7 @@ function App() {
         liveRefreshTime: 60,
         zoomLevel: zoomLevel,
         timezone: {
-            zone: 'Asia/Kuala_Lumpur',
+            zone: timezone,
             mode: 'utc',
             enabled: true
         }
@@ -88,7 +89,7 @@ function App() {
                         {label: 'Next 14 Days', value: GetDateRange(14, 'day', 14)},
                         {label: 'Next 7 Days', value: GetDateRange(7, 'day', 7)},
                         {label: 'Next 3 Days', value: GetDateRange(3, 'day', 3)},
-                        {label: 'Default', value: defaultDateRange},
+                        {label: 'Default', value: GetDateRange(6, 'day', 3)},
                         {label: 'Last 3 Days', value: GetDateRange(3, 'day')},
                         {label: 'Last 7 Days', value: GetDateRange(7, 'day')},
                         {label: 'Last 14 Days', value: GetDateRange(14, 'day')},
@@ -104,6 +105,21 @@ function App() {
                     ]}
                     value={zoomLevel}
                     onChange={setZoomLevel}
+                    style={{
+                        width: 200
+                    }}
+                />
+                <Select
+                    options={[
+                        {label: 'Etc/UTC', value: 'Etc/UTC'},
+                        {label: 'Europe/Paris', value: 'Europe/Paris'},
+                        {label: 'Europe/London', value: 'Europe/London'},
+                        {label: 'Asia/Dubai', value: 'Asia/Dubai'},
+                        {label: 'America/New_York', value: 'America/New_York'},
+                        {label: 'Asia/Kuala_Lumpur', value: 'Asia/Kuala_Lumpur'},
+                    ]}
+                    value={timezone}
+                    onChange={setTimezone}
                     style={{
                         width: 200
                     }}

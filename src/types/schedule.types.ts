@@ -19,6 +19,13 @@ import {Channel, Program, useEpg} from "@nessprim/planby-pro";
 export type DateRangeType = [start: Dayjs, end: Dayjs]
 export type Setter<T> = Dispatch<SetStateAction<T>>;
 export type PlanbyZoomLevel = 0 | 1 | 2 | 3;
+export type TimezoneOption =
+    "Europe/Paris"
+    | "Europe/London"
+    | "Asia/Dubai"
+    | "America/New_York"
+    | "Asia/Kuala_Lumpur"
+    | "Etc/UTC";
 
 export interface usePlanbyProps {
     request: (startDate: string, endDate: string, setChannels: Setter<MyChannelType[]>, setPrograms: Setter<MyProgramType[]>) => Promise<void>;

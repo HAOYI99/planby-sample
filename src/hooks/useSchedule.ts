@@ -212,7 +212,7 @@ export function usePlanby(props: usePlanbyProps): PlanbyProps {
         theme: theme,
         timelineDividers: 1,
         globalStyles: usePlanbyStyle(),
-        isInitialScrollToNow: true,
+        // isInitialScrollToNow: true,
         isCurrentTime: true,
     });
 
