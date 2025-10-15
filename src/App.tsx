@@ -76,7 +76,7 @@ function App() {
                     }}
                     disabledDate={(current, {from}) => {
                         if (from)
-                            return Math.abs(current.diff(from, 'days')) > 30;
+                            return Math.abs(current.diff(from, 'days')) > 31;
                         return false;
                     }}
                     allowClear={false}
